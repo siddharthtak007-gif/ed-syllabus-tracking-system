@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrepPilot MVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div>
+          <div class="brand-mark">PP</div>
+          <div class="brand-copy">
+            <p class="eyebrow">Competitive exam prep</p>
+            <h1>PrepPilot</h1>
+            <p class="muted">Track giant syllabuses as calm, daily progress.</p>
+          </div>
+        </div>
+
+        <section class="sidebar-panel">
+          <label for="examSelect">Target exam</label>
+          <select id="examSelect"></select>
+
+          <label for="goalDate">Goal date</label>
+          <input id="goalDate" type="date" />
+
+          <label for="studyMinutes">Daily study minutes</label>
+          <input id="studyMinutes" type="range" min="45" max="360" step="15" value="150" />
+          <div class="range-row">
+            <span>45 min</span>
+            <strong id="studyMinutesValue">150 min</strong>
+            <span>6 hrs</span>
+          </div>
+        </section>
+
+        <section class="sidebar-panel">
+          <h2>Today</h2>
+          <div id="todayMiniGoals" class="mini-goals"></div>
+        </section>
+      </aside>
+
+      <main class="content">
+        <section class="hero">
+          <div>
+            <p class="eyebrow">MVP dashboard</p>
+            <h2>Daily micro-goals for SSC and UPSC prep</h2>
+            <p class="hero-copy">
+              See what to finish today, what can slip safely, and where to practice next.
+            </p>
+          </div>
+          <div class="hero-badge" id="aiStatus">Checking AI setup...</div>
+        </section>
+
+        <section class="stats-grid" id="statsGrid"></section>
+
+        <section class="panel two-column">
+          <div class="panel-block">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Planner</p>
+                <h3>Syllabus map</h3>
+              </div>
+              <button id="resetProgressBtn" class="ghost-button">Reset progress</button>
+            </div>
+            <div id="syllabusBoard" class="syllabus-board"></div>
+          </div>
+
+          <div class="panel-block">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Action queue</p>
+                <h3>Next 7 days</h3>
+              </div>
+            </div>
+            <div id="weeklyPlan" class="weekly-plan"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">AI practice</p>
+              <h3>Reasoning and aptitude generator</h3>
+            </div>
+            <div class="practice-filters">
+              <select id="focusAreaSelect">
+                <option>Reasoning</option>
+                <option>Quantitative Aptitude</option>
+              </select>
+              <select id="difficultySelect">
+                <option>Easy</option>
+                <option selected>Medium</option>
+                <option>Hard</option>
+              </select>
+              <select id="questionCountSelect">
+                <option>3</option>
+                <option selected>5</option>
+                <option>8</option>
+              </select>
+              <button id="generatePracticeBtn" class="primary-button">Generate set</button>
+            </div>
+          </div>
+          <div class="topic-strip" id="topicStrip"></div>
+          <div id="practiceMeta" class="practice-meta"></div>
+          <div id="practiceList" class="practice-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
